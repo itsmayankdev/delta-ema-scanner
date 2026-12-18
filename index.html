@@ -103,6 +103,51 @@ dialog .phead{padding:15px 18px}dialog .phead h2{font-size:17px}dialog .phead bu
 @media(max-width:1139px){.workspace{grid-template-columns:1fr}.chartbox{height:310px;min-height:260px}.tablewrap{min-height:230px;max-height:450px}.market-panel{min-height:440px}.right{display:block}.refresh-meta #time{display:none}main{gap:13px}.board-heading .board-top-left{flex-direction:column;align-items:flex-start;gap:1px}}
 @media(max-width:760px){body{min-width:0}.topbar{flex-wrap:wrap;height:auto;min-height:0;padding:12px 12px;gap:10px}.head-actions{width:100%;flex-wrap:wrap;gap:6px}.head-actions button{padding:7px 9px;font-size:12px}.head-actions .status{margin-right:auto}.brand h1{font-size:17px}main{padding:11px 10px;gap:10px}.lineup{flex-wrap:wrap;gap:6px}.overview{gap:7px}.overview h2{font-size:16px}.chip{font-size:10px}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.stat{padding:10px 11px}.stat strong{font-size:25px}.stat.archive{grid-column:1/-1}.stat small{font-size:10px}.stat.archive{grid-template-columns:auto 1fr auto;grid-template-rows:auto auto;align-items:center}.stat.archive strong{grid-column:2;grid-row:1/3;justify-self:center}.stat.archive .stat-icon{grid-column:3}.stat.archive small{grid-column:1;grid-row:2}.tablewrap{min-height:220px;max-height:420px}.tablewrap table:not(.expanded){min-width:760px}.board-heading .board-top-left small{max-width:180px}.board-heading{padding:10px 10px}.board-heading button{padding:6px 7px;font-size:11px}.tabs{padding:0 8px}.tabs button{padding:10px 9px}.filters{padding:8px}.search-wrap{min-width:100%;flex-grow:1}.filters select{flex:1;width:0}.chartbox{height:250px;min-height:230px}.chartinfo .market-name{max-width:200px}.details{grid-template-columns:repeat(3,minmax(0,1fr))}.details div{padding:7px}.app-footer{white-space:normal;flex-direction:column;align-items:flex-start;gap:3px}.app-footer>span{white-space:normal}.grid{grid-template-columns:1fr}#alertDialog{margin:auto;max-width:calc(100vw - 20px)}.panel-foot{flex-wrap:wrap}.panel-foot #sortInfo{white-space:normal}.history-note{font-size:10.5px}.chart-controls{gap:5px}}
 
+
+/* Signal board focus mode. This changes only presentation, not market scanning. */
+.board-expand{color:#b0e8da;background:#17312e;border-color:#30554e;gap:6px}
+.board-expand:hover{color:#d2fff1;background:#20413a;border-color:#438578}
+.board-expand:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.board-expand .expand-mark{font-size:15px;line-height:1;font-weight:500}
+body.board-focus{height:100dvh;min-height:0;overflow:hidden}
+body.board-focus main{flex:1;min-height:0;max-width:none;gap:8px;padding:10px 15px 8px}
+body.board-focus .lineup,body.board-focus .stats,body.board-focus .right{display:none}
+body.board-focus .workspace{display:grid;grid-template-columns:minmax(0,1fr);flex:1;min-height:0;gap:0}
+body.board-focus .board{height:100%;min-height:0}
+body.board-focus .tablewrap{min-height:0;max-height:none;flex:1}
+body.board-focus .board-heading{padding:11px 15px}
+body.board-focus .board-heading h2{font-size:18px}
+body.board-focus .board-heading small{font-size:12px}
+body.board-focus .tabs button{font-size:13px;padding:9px 15px;min-height:39px}
+body.board-focus .tab-count{font-size:12px}
+body.board-focus .filters{padding:8px 13px}
+body.board-focus .filters input,body.board-focus .filters select,body.board-focus .filters .smallbtn{font-size:13px;height:36px}
+body.board-focus .filters select{background-position:calc(100% - 14px) 15px,calc(100% - 10px) 15px}
+body.board-focus th,body.board-focus .sort-head{font-size:12px}
+body.board-focus th{height:40px}
+body.board-focus td{height:49px;padding:5px 10px;font-size:14px}
+body.board-focus td:first-child{padding-left:15px}
+body.board-focus td:last-child{padding-right:15px}
+body.board-focus td strong{font-size:15px}
+body.board-focus td small,body.board-focus .signal-meta{font-size:11px}
+body.board-focus .tag{font-size:12px;padding:5px 8px}
+body.board-focus .panel-foot{font-size:12px;padding:8px 15px}
+body.board-focus .history-note{font-size:11px}
+body.board-focus table:not(.expanded){min-width:835px}
+body.board-focus table.expanded{min-width:1100px}
+body.board-focus .notice{flex-shrink:0}
+body.board-focus .app-footer{flex-shrink:0}
+@media(max-width:760px){
+ .board-heading{flex-wrap:wrap}
+ .board-heading .inline{flex-wrap:wrap;justify-content:flex-end;margin-left:auto;flex-shrink:1}
+ body.board-focus main{padding:8px}
+ body.board-focus .board-heading{padding:9px 10px}
+ body.board-focus .board-heading h2{font-size:16px}
+ body.board-focus .board-heading small{font-size:11px}
+ body.board-focus .tabs button{padding:9px 10px}
+ body.board-focus .filters{padding:8px}
+ body.board-focus .notice{font-size:11px;padding:6px 8px}
+}
 </style>
 </head>
 
@@ -122,8 +167,8 @@ dialog .phead{padding:15px 18px}dialog .phead h2{font-size:17px}dialog .phead bu
  </div>
  <div id="notice" class="notice hidden"></div>
  <div class="workspace">
-  <section class="panel board">
-   <div class="phead board-heading"><div class="board-top-left"><h2>Signal board</h2><small id="scanMeta">Loading market catalogue…</small></div><div class="inline"><button class="smallbtn subtle" id="exportHistory" title="Download all saved records as CSV">Export CSV</button><button class="smallbtn" id="refreshBtn" title="Manually refresh market data">Refresh</button></div></div>
+  <section class="panel board" id="signalBoard">
+   <div class="phead board-heading"><div class="board-top-left"><h2>Signal board</h2><small id="scanMeta">Loading market catalogue…</small></div><div class="inline"><button class="smallbtn subtle" id="exportHistory" title="Download all saved records as CSV">Export CSV</button><button class="smallbtn" id="refreshBtn" title="Manually refresh market data">Refresh</button><button type="button" class="smallbtn board-expand" id="boardExpand" aria-controls="signalBoard" aria-pressed="false" title="Expand signal board"><span class="expand-mark" id="boardExpandIcon" aria-hidden="true">⛶</span><span id="boardExpandLabel">Expand</span></button></div></div>
    <nav class="tabs" id="viewTabs" aria-label="Signal views"><button data-view="recorded" aria-pressed="true">Signals<span id="tabRecorded" class="tab-count">0</span></button><button data-view="signals" aria-pressed="false">Active<span id="tabActive" class="tab-count">0</span></button><button data-view="history" aria-pressed="false">History<span id="tabHistory" class="tab-count">0</span></button><button data-view="watch" aria-pressed="false">Watch<span id="tabWatch" class="tab-count">0</span></button><button data-view="all" aria-pressed="false">All markets</button></nav>
    <div class="filters">
     <label class="search-wrap"><input id="search" placeholder="Search symbol or company" autocomplete="off" aria-label="Search instruments"></label>
@@ -384,6 +429,16 @@ async function telegramAction(discover){const {token,chat}=tgFields(),btn=discov
 $('runBtn').onclick=()=>active?stop():start();$('refreshBtn').onclick=()=>{if(!active){start();return;}for(const p of pairs.values()){p.boundary=null;p.nextRetry=0;enqueue(p);}pollTickers(generation);schedule();};$('settingsBtn').onclick=()=>{fillStrategy();$('strategy').showModal();};$('closeStrategy').onclick=()=>$('strategy').close();$('defaultsBtn').onclick=()=>{let tmp=cfg;cfg={...defaults};fillStrategy();cfg=tmp;};$('strategyForm').onsubmit=e=>{e.preventDefault();let tfs=[...$('tfList').querySelectorAll('input:checked')].map(el=>el.value),f=+$('fast').value,s=+$('slow').value;if(!tfs.length||f>=s){alert('Choose at least one timeframe and set the fast EMA shorter than the slow EMA.');return;}if($('market').value==='custom'&&!$('custom').value.trim()){alert('Enter at least one Delta symbol.');return;}cfg={market:$('market').value,custom:$('custom').value.trim(),fast:f,slow:s,lookback:+$('lookback').value,clearance:+$('clearance').value,tfs};save('delta_ema_strategy_v1',cfg);$('strategy').close();start();};
 $('tgBtn').onclick=()=>{$('botToken').value=telegram.token;$('chatId').value=telegram.chat;$('tgEnable').checked=telegram.enabled;$('telegram').showModal();};$('closeTelegram').onclick=()=>$('telegram').close();$('discoverBtn').onclick=()=>telegramAction(true);$('testBtn').onclick=()=>telegramAction(false);$('tgSave').onclick=()=>{let {token,chat}=tgFields(),enabled=$('tgEnable').checked;if(enabled&&(!/^\d+:[A-Za-z0-9_-]{15,}$/.test(token)||!chat)){$('tgResult').textContent='Enter a valid bot token and chat ID before enabling alerts.';return;}Object.assign(telegram,{token,chat,enabled});$('telegram').close();renderSoon();};
 $('sortHeader').onclick=e=>{const b=e.target.closest('[data-sort]');if(!b)return;const key=b.dataset.sort;sortState={key,dir:key===sortState.key?(sortState.dir==='asc'?'desc':'asc'):(['symbol','tf','setup'].includes(key)?'asc':'desc')};save('delta_ema_sort_v1',sortState);render();};$('rows').onclick=e=>{let row=e.target.closest('tr[data-key]');if(row){selected=row.dataset.key;selectedRecord=row.dataset.record||null;manualSelection=true;chartPointer=null;render();}};$('moreHistory').onclick=()=>{pageLimit+=300;render();};$('exportHistory').onclick=exportSavedHistory;$('events').onclick=e=>{let id=e.target.closest('[data-retry]')?.dataset.retry;if(id&&telegram.enabled){let item=events.find(x=>x.id===id);if(item?.status==='Failed'){item.status='Queued';alertQueue.push(item);drainAlerts();renderSoon();}}};$('clearLog').onclick=()=>{events=[];renderEvents();};$('viewTabs').onclick=e=>{const b=e.target.closest('[data-view]');if(b){$('viewFilter').value=b.dataset.view;pageLimit=300;manualSelection=false;render();}};
+ function setBoardFocus(expanded){
+  document.body.classList.toggle('board-focus',expanded);
+  const btn=$('boardExpand');btn.setAttribute('aria-pressed',String(expanded));
+  btn.title=expanded?'Restore normal dashboard (Esc)':'Expand signal board';
+  $('boardExpandIcon').textContent=expanded?'⤡':'⛶';
+  $('boardExpandLabel').textContent=expanded?'Restore':'Expand';
+  renderSoon();
+ }
+ $('boardExpand').onclick=()=>setBoardFocus(!document.body.classList.contains('board-focus'));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('board-focus')&&!document.querySelector('dialog[open]')){e.preventDefault();setBoardFocus(false);$('boardExpand').focus();}});
  $('metricToggle').onclick=()=>{const expanded=$('signalTable').classList.toggle('expanded');$('metricToggle').textContent=expanded?'Fewer columns':'More columns';$('metricToggle').setAttribute('aria-pressed',String(expanded));};
  $('chartRange').onchange=()=>{chartBars=+$('chartRange').value;chartPointer=null;drawChart(lastChartPair,lastChartRecord);};
  $('chartTfTabs').onclick=e=>{const b=e.target.closest('[data-chart-tf]');if(!b||!lastChartPair)return;const key=pairKey(lastChartPair.symbol,b.dataset.chartTf),p=pairs.get(key);if(p){selected=key;selectedRecord=stateOf(p)==='confirmed'?(recordKey(p)||null):null;manualSelection=true;chartPointer=null;render();}};
