@@ -25,7 +25,7 @@ input::placeholder{color:#728198}input[type=checkbox]{width:auto;height:auto;acc
 .logo-mark{position:relative;display:flex;gap:3px;align-items:center;transform:rotate(-38deg)}.logo-mark i{display:block;width:4px;border-radius:3px;background:var(--green)}.logo-mark i:nth-child(1){height:10px}.logo-mark i:nth-child(2){height:19px}.logo-mark i:nth-child(3){height:27px}.brand h1{margin:0;font:700 17px/1.15 var(--font);letter-spacing:-.35px}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
 .head-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}.status{display:flex;align-items:center;gap:6px;white-space:nowrap;padding:7px 10px;border:1px solid var(--line-soft);border-radius:8px;color:var(--muted);font-size:12px}
 .dot{width:7px;height:7px;border-radius:50%;background:#64748b}.dot.live{background:var(--green);box-shadow:0 0 8px #41d9ad55}.dot.warn{background:var(--amber)}
-.head-actions .primary{min-width:91px}.alert-count{border-radius:5px;padding:1px 5px;min-width:18px;color:var(--muted);background:#2a3543;font-size:10px}
+.structure-link{display:inline-flex;align-items:center;gap:6px;padding:9px 12px;white-space:nowrap;border:1px solid #36756e;border-radius:8px;color:#7cebd1;background:#17332f;font-size:12px;font-weight:650;line-height:1.25}.structure-link:hover{background:#204941;text-decoration:none}.structure-link:focus-visible{outline:2px solid var(--green);outline-offset:2px}.head-actions .primary{min-width:91px}.alert-count{border-radius:5px;padding:1px 5px;min-width:18px;color:var(--muted);background:#2a3543;font-size:10px}
 main{display:flex;flex-direction:column;gap:11px;flex:1;min-width:0;width:100%;max-width:1840px;margin:0 auto;padding:14px 18px 10px}
 .lineup{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:28px}
 .overview{display:flex;align-items:center;gap:13px;min-width:0;flex-wrap:wrap}.overview h2{margin:0;font-size:18px;letter-spacing:-.45px;font-weight:650;white-space:nowrap}
@@ -188,7 +188,7 @@ body.board-focus .app-footer{flex-shrink:0}
 <body>
 <header class="topbar">
  <div class="brand"><div class="logo" aria-hidden="true"><span class="logo-mark"><i></i><i></i><i></i></span></div><div><h1>Delta EMA Scanner</h1><small>Delta Exchange India · perpetual futures</small></div></div>
- <div class="head-actions"><div class="status"><span id="dot" class="dot"></span><span id="status">Starting…</span></div><button id="alertsBtn" class="subtle">Alerts <span class="alert-count" id="alertCount">0</span></button><button id="tgBtn" class="subtle">Telegram</button><button id="settingsBtn">Strategy</button><button id="runBtn" class="primary">Pause scan</button></div>
+ <div class="head-actions"><div class="status"><span id="dot" class="dot"></span><span id="status">Starting…</span></div><a id="structureLink" class="structure-link" href="https://itsmayankdev.github.io/delta-ema-scanner/structure.html" target="_blank" rel="noopener" title="Open the live market structure chart in a new tab">Live Structure ↗</a><button id="alertsBtn" class="subtle">Alerts <span class="alert-count" id="alertCount">0</span></button><button id="tgBtn" class="subtle">Telegram</button><button id="settingsBtn">Strategy</button><button id="runBtn" class="primary">Pause scan</button></div>
 </header>
 <main>
  <div class="lineup"><div class="overview"><h2>Market overview</h2><div class="chips"><span class="chip" id="universe">Stock &amp; ETF tokens</span><span class="chip strategy-chip" id="emaChip">EMA 9 / 21</span><span class="chip" id="timeframeChip">1m · 5m · 15m · 1h</span></div></div><div class="refresh-meta"><span class="chip" id="autoRefreshBadge" title="Market quotes and scan checks refresh every 30 seconds">Auto-refresh · 30s</span><span id="time">—</span></div></div>
@@ -498,6 +498,7 @@ function requestHistoryDelete(ids,all=false){
 }
 function renderDetail(){
  const h=selectedRecord?history.get(selectedRecord):null,p=h?historicalPair(h):pairs.get(selected),a=p?.analysis,r=h?recordRow(h):p?currentRow(p,stateOf(p)):null,set=r?rowSet(r):null;
+ $('structureLink').href='https://itsmayankdev.github.io/delta-ema-scanner/structure.html'+(p?'?'+new URLSearchParams({symbol:p.symbol,tf:['1m','3m','5m','15m','30m','1h','4h'].includes(p.tf)?p.tf:'1m'}):'');
  $('chartSymbol').textContent=p?.symbol||'Select instrument';$('chartName').textContent=p?.name||'Candles and EMA crossover';$('chartTf').textContent=p?p.tf+' · '+p.quote:'—';$('chartPrice').textContent=fmt(r?rowPrice(r):NaN);$('chartState').textContent=r?rowLabel(r):'No selection';$('chartState').className=r&&r.s==='confirmed'?(set.direction>0?'green':'red'):'muted';
  const move=r?rowMove(r):null;$('chartChange').textContent=move==null?'':(move>0?'+':'')+move.toFixed(2)+'% since signal';$('chartChange').className=move>0?'green':move<0?'red':'muted';
  $('chartTfTabs').innerHTML=p?Object.keys(TF).filter(t=>pairs.has(pairKey(p.symbol,t))||t===p.tf).map(t=>'<button type="button" data-chart-tf="'+t+'" aria-pressed="'+String(t===p.tf)+'" '+(!pairs.has(pairKey(p.symbol,t))?'disabled':'')+'>'+t+'</button>').join(''):'';
